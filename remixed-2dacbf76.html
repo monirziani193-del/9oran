@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<!-- =====================================================
+  استوديو ريل القرآن الكريم — Quran Reel Studio
+  Deploy: push index.html to GitHub → connect to Vercel (zero config)
+  Or: GitHub Pages → Settings → Pages → Deploy from branch
+====================================================== -->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>استوديو ريل القرآن الكريم</title>
+<meta name="description" content="صانع ريلات قرآنية احترافية للسوشيال ميديا — مجاني بالكامل">
+<meta property="og:title" content="استوديو ريل القرآن">
+<meta property="og:description" content="أنشئ ريلات قرآنية احترافية لإنستغرام وتيك توك وسناب">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☽</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+/* ── Root ── */
+:root {
+  --g:#c9a84c; --gl:#f0d080; --gd:#7a5f2a;
+  --bg0:#03050d; --bg1:#090d1a; --bg2:#0f1624;
+  --border:rgba(201,168,76,.18); --text:#e8dfc8; --dim:#6b5f40;
+  --glow:rgba(201,168,76,.12); --r:14px; --pw:370px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:var(--bg0);color:var(--text);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;
+  background:radial-gradient(ellipse at 15% 15%,rgba(201,168,76,.04),transparent 55%),
+             radial-gradient(ellipse at 85% 85%,rgba(80,60,160,.04),transparent 55%);
+  pointer-events:none;z-index:0}
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+
+/* ── Header ── */
+.hdr{position:relative;z-index:20;display:flex;align-items:center;justify-content:space-between;
+  padding:0 26px;height:58px;border-bottom:1px solid var(--border);
+  background:rgba(3,5,13,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.hdr-brand{display:flex;align-items:center;gap:11px}
+.hdr-logo{width:34px;height:34px;background:linear-gradient(135deg,#b8892e,#e8c55a);
+  border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;
+  box-shadow:0 0 18px rgba(201,168,76,.35)}
+.hdr-title{font-size:1rem;font-weight:700;color:var(--gl)}
+.hdr-sub{font-size:.68rem;color:var(--dim)}
+.hdr-pills{display:flex;gap:5px}
+.pill{padding:3px 10px;border-radius:20px;font-size:.68rem;letter-spacing:.5px;
+  border:1px solid var(--border);color:var(--dim)}
+.pill-g{border-color:rgba(201,168,76,.4);color:var(--g)}
+
+/* ── Layout ── */
+.body{position:relative;z-index:10;display:grid;grid-template-columns:var(--pw) 1fr;
+  height:calc(100vh - 58px);overflow:hidden}
+
+/* ── Control panel ── */
+.cp{background:var(--bg1);border-left:1px solid var(--border);
+  display:flex;flex-direction:column;overflow:hidden}
+.tnav{display:flex;border-bottom:1px solid var(--border);
+  background:var(--bg0);padding:0 3px;gap:1px;flex-shrink:0}
+.tbtn{flex:1;padding:12px 2px;border:none;background:none;color:var(--dim);
+  font-family:'Cairo',sans-serif;font-size:.7rem;cursor:pointer;transition:all .2s;
+  border-bottom:2px solid transparent;margin-bottom:-1px;
+  display:flex;flex-direction:column;align-items:center;gap:2px}
+.tbtn .ti{font-size:15px}
+.tbtn.active{color:var(--g);border-bottom-color:var(--g)}
+.tbtn:hover:not(.active){color:var(--text)}
+.tpanels{flex:1;overflow-y:auto}
+.tpanel{display:none;padding:18px 16px}
+.tpanel.active{display:block}
+
+/* ── Panel sections ── */
+.ps{margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid rgba(201,168,76,.06)}
+.ps:last-child{border-bottom:none;margin-bottom:0}
+.psl{font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--gd);
+  margin-bottom:11px;display:flex;align-items:center;gap:7px}
+.psl::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* ── Fields ── */
+.f{margin-bottom:11px}
+.f label{display:block;font-size:.76rem;color:var(--dim);margin-bottom:5px}
+.f input,.f select,.f textarea{width:100%;background:rgba(255,255,255,.04);
+  border:1px solid var(--border);border-radius:10px;padding:8px 11px;
+  color:var(--text);font-family:'Cairo',sans-serif;font-size:.86rem;outline:none;
+  transition:border-color .25s,box-shadow .25s;-webkit-appearance:none;appearance:none}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--g);box-shadow:0 0 0 3px var(--glow)}
+.f input::placeholder{color:var(--dim)}
+.f select option{background:#141c2e}
+.f textarea{resize:vertical;min-height:52px;direction:rtl;font-size:.8rem}
+.f .hint{font-size:.68rem;color:var(--g);margin-top:3px}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+
+/* ── Toggle group ── */
+.tg{display:flex;background:rgba(255,255,255,.03);border:1px solid var(--border);
+  border-radius:10px;overflow:hidden;margin-bottom:11px}
+.tgb{flex:1;padding:8px 3px;border:none;background:none;color:var(--dim);
+  font-family:'Cairo',sans-serif;font-size:.8rem;cursor:pointer;transition:all .2s;text-align:center}
+.tgb.active{background:rgba(201,168,76,.14);color:var(--gl);font-weight:600}
+
+/* ── Chips ── */
+.cg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chip{padding:5px 11px;border-radius:20px;border:1px solid var(--border);
+  background:rgba(255,255,255,.03);color:var(--dim);font-family:'Cairo',sans-serif;
+  font-size:.76rem;cursor:pointer;transition:all .2s}
+.chip.active{background:rgba(201,168,76,.12);border-color:var(--g);color:var(--gl)}
+.chip:hover:not(.active){border-color:rgba(201,168,76,.35)}
+
+/* ── Dots ── */
+.dg{display:flex;gap:7px;flex-wrap:wrap}
+.dot{width:32px;height:32px;border-radius:50%;cursor:pointer;
+  border:2px solid transparent;transition:all .2s;position:relative}
+.dot.active{border-color:var(--gl);transform:scale(1.15)}
+.dot.active::after{content:'✓';position:absolute;inset:0;display:flex;align-items:center;
+  justify-content:center;font-size:13px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.dot:hover:not(.active){transform:scale(1.08)}
+
+/* ── Theme cards ── */
+.thg{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.thc{border-radius:11px;padding:11px 8px;border:1.5px solid transparent;
+  cursor:pointer;transition:all .2s;text-align:center;
+  font-family:'Cairo',sans-serif;font-size:.76rem;color:var(--dim);
+  background:rgba(255,255,255,.02)}
+.thc.active{border-color:var(--g);color:var(--gl)}
+.thc:hover:not(.active){filter:brightness(1.3)}
+.thc .sw{width:34px;height:34px;border-radius:50%;margin:0 auto 6px;border:2px solid rgba(255,255,255,.15)}
+
+/* ── Frame cards ── */
+.fg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.fc{border-radius:9px;padding:9px 3px;border:1.5px solid var(--border);
+  cursor:pointer;transition:all .2s;text-align:center;
+  font-size:.67rem;color:var(--dim);background:rgba(255,255,255,.02)}
+.fc.active{border-color:var(--g);color:var(--g);background:var(--glow)}
+.fc .fi{font-size:18px;display:block;margin-bottom:4px}
+
+/* ── Slider ── */
+.sr{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.sl{font-size:.76rem;color:var(--dim);min-width:52px}
+input[type=range]{flex:1;accent-color:var(--g);height:4px;cursor:pointer}
+.sv{font-size:.76rem;color:var(--g);min-width:36px;text-align:left}
+
+/* ── Switch ── */
+.srow{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.srow label:first-child{font-size:.78rem;color:var(--dim)}
+.sw-wrap{position:relative;width:38px;height:20px}
+.sw-wrap input{opacity:0;width:0;height:0}
+.sw-t{position:absolute;cursor:pointer;inset:0;background:rgba(255,255,255,.08);
+  border-radius:10px;transition:background .3s;border:1px solid var(--border)}
+.sw-wrap input:checked + .sw-t{background:rgba(201,168,76,.28);border-color:var(--g)}
+.sw-t::before{content:'';position:absolute;width:14px;height:14px;
+  left:2px;top:2px;background:var(--dim);border-radius:50%;transition:all .3s}
+.sw-wrap input:checked + .sw-t::before{transform:translateX(18px);background:var(--g)}
+
+/* ── Buttons ── */
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;
+  width:100%;padding:10px 14px;border-radius:11px;border:none;
+  font-family:'Cairo',sans-serif;font-size:.9rem;font-weight:600;
+  cursor:pointer;transition:all .25s;margin-bottom:8px}
+.btn-g{background:linear-gradient(135deg,#9a6b20,#e8c55a,#9a6b20);
+  background-size:200% 100%;color:#1a0f00;
+  box-shadow:0 4px 18px rgba(201,168,76,.22)}
+.btn-g:hover{background-position:right;box-shadow:0 6px 28px rgba(201,168,76,.42);transform:translateY(-1px)}
+.btn-ghost{background:rgba(201,168,76,.07);border:1px solid var(--border);color:var(--gl)}
+.btn-ghost:hover{background:rgba(201,168,76,.14);border-color:rgba(201,168,76,.4)}
+.btn:disabled{opacity:.3;cursor:not-allowed;transform:none!important;box-shadow:none!important}
+.btn-sm{padding:7px 14px;font-size:.79rem;border-radius:9px;margin-bottom:0}
+
+/* ── Status ── */
+.smsg{text-align:center;font-size:.77rem;min-height:22px;margin-bottom:7px}
+.smsg.ok{color:#6fcf97}.smsg.err{color:#eb5757}.smsg.ld{color:var(--g)}
+
+/* ── Audio ── */
+.abox{background:rgba(201,168,76,.06);border:1px solid var(--border);
+  border-radius:11px;padding:11px;margin-top:11px}
+.abox audio{width:100%;height:30px;outline:none}
+.albl{font-size:.7rem;color:var(--gd);margin-bottom:6px;text-align:center}
+
+/* ── Tip ── */
+.tip{background:rgba(201,168,76,.05);border:1px solid rgba(201,168,76,.15);
+  border-radius:11px;padding:11px 13px;font-size:.76rem;color:var(--dim);
+  line-height:1.9;margin-bottom:13px}
+.tip strong{color:var(--g)}
+
+/* ── Stat grid ── */
+.stg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.st{background:rgba(255,255,255,.03);border:1px solid var(--border);
+  border-radius:11px;padding:11px;text-align:center}
+.st .sv2{font-size:1.3rem;font-weight:700;color:var(--g)}
+.st .sl2{font-size:.68rem;color:var(--dim);margin-top:2px}
+
+/* ── Spinner ── */
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{display:inline-block;width:12px;height:12px;
+  border:2px solid rgba(201,168,76,.3);border-top-color:var(--g);
+  border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle}
+
+/* ══════════════════════════════════
+   PREVIEW
+══════════════════════════════════ */
+.pv{display:flex;flex-direction:column;align-items:center;
+  justify-content:center;padding:20px 28px;overflow:auto;position:relative}
+.rbar{display:flex;gap:6px;margin-bottom:16px}
+.rbtn{padding:5px 14px;border-radius:20px;border:1px solid var(--border);background:none;
+  color:var(--dim);font-family:'Cairo',sans-serif;font-size:.76rem;cursor:pointer;transition:all .2s;
+  display:flex;align-items:center;gap:5px}
+.rbtn .ri{display:inline-block;border:1.5px solid currentColor;border-radius:2px}
+.rbtn[data-ratio="9/16"] .ri{width:8px;height:14px}
+.rbtn[data-ratio="1/1"]  .ri{width:11px;height:11px}
+.rbtn[data-ratio="4/5"]  .ri{width:10px;height:12px}
+.rbtn.active{border-color:var(--g);color:var(--gl);background:var(--glow)}
+
+/* ── THE REEL ── */
+#reel{position:relative;overflow:hidden;border-radius:18px;
+  border:1px solid rgba(201,168,76,.25);background:#060810;
+  box-shadow:0 0 70px rgba(0,0,0,.8),0 0 24px rgba(201,168,76,.07);
+  display:flex;flex-direction:column;align-items:center;justify-content:center}
+
+/* Layers */
+.rb{position:absolute;inset:0;z-index:0;transition:background .6s}
+#rv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;display:none}
+.ro{position:absolute;inset:0;z-index:2;display:none}
+.rg{position:absolute;inset:0;z-index:3;opacity:.04;
+  background-image:repeating-linear-gradient(45deg,rgba(201,168,76,.8) 0,rgba(201,168,76,.8) 1px,transparent 1px,transparent 30px),
+  repeating-linear-gradient(-45deg,rgba(201,168,76,.8) 0,rgba(201,168,76,.8) 1px,transparent 1px,transparent 30px)}
+.rpa{position:absolute;inset:0;overflow:hidden;z-index:4;pointer-events:none}
+.rvi{position:absolute;inset:0;z-index:5;
+  background:radial-gradient(ellipse at 50% 50%,transparent 40%,rgba(0,0,0,.72)100%);display:none}
+.rgt{position:absolute;top:0;left:0;right:0;height:130px;z-index:6}
+.rgb2{position:absolute;bottom:0;left:0;right:0;height:100px;z-index:6}
+.rframe{position:absolute;inset:0;z-index:7;pointer-events:none}
+.rtop{position:absolute;top:11px;right:0;left:0;z-index:9;
+  text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+.rbadge{display:inline-flex;align-items:center;gap:5px;
+  background:rgba(0,0,0,.42);backdrop-filter:blur(8px);
+  border:1px solid rgba(201,168,76,.35);border-radius:20px;
+  padding:3px 11px;font-size:10px;color:var(--gl);font-family:'Cairo',sans-serif}
+.rbis{font-family:'Amiri Quran',serif;font-size:11px;color:rgba(201,168,76,.6);letter-spacing:1px}
+.rdiv{position:absolute;top:82px;left:13%;right:13%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gd),transparent);z-index:9}
+.rcontent{position:relative;z-index:8;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;width:100%;flex:1;padding:8px 16px;text-align:center}
+#rt{font-family:'Amiri Quran',serif;direction:rtl;text-align:center;width:100%;
+  text-shadow:0 2px 20px rgba(0,0,0,.9),0 0 36px rgba(201,168,76,.18);line-height:2;transition:font-size .3s}
+#rt.ph{font-family:'Amiri',serif;font-size:14px;color:var(--dim);line-height:2}
+#rtr{margin-top:9px;font-family:'Cairo',sans-serif;font-size:11px;
+  color:rgba(255,255,255,.58);text-align:center;line-height:1.6;padding:0 8px;display:none}
+#rcap{margin-top:7px;font-family:'Amiri',serif;font-size:11px;
+  color:rgba(255,255,255,.42);font-style:italic;display:none}
+.rfooter{position:absolute;bottom:0;left:0;right:0;z-index:9;text-align:center;
+  padding:9px 14px 13px;background:linear-gradient(to top,rgba(0,0,0,.76),transparent)}
+.rsn{font-family:'Amiri',serif;font-size:13px;display:block}
+.rar{font-size:9px;color:rgba(255,255,255,.38);font-family:'Cairo',sans-serif;
+  letter-spacing:.8px;margin-top:2px;display:block}
+.rwm{font-size:8px;color:rgba(255,255,255,.18);font-family:'Cairo',sans-serif;
+  letter-spacing:2px;margin-top:2px;display:block}
+
+/* ── Themes ── */
+[data-theme="gold"]    .rb{background:radial-gradient(circle at 30% 30%,#1a1030,#060810)}
+[data-theme="gold"]    .rgt{background:radial-gradient(ellipse at top,rgba(201,168,76,.13),transparent 70%)}
+[data-theme="gold"]    .rgb2{background:radial-gradient(ellipse at bottom,rgba(201,168,76,.08),transparent 70%)}
+[data-theme="gold"]    #rt{color:#f5ead8} [data-theme="gold"] .rsn{color:var(--gl)}
+
+[data-theme="light"]   .rb{background:linear-gradient(155deg,#fdf8f0,#e8dfc8)}
+[data-theme="light"]   .rg{opacity:.025;filter:invert(1)}
+[data-theme="light"]   .rgt{background:radial-gradient(ellipse at top,rgba(139,105,20,.07),transparent 70%)}
+[data-theme="light"]   .rgb2{background:radial-gradient(ellipse at bottom,rgba(232,220,192,.9),transparent 70%)}
+[data-theme="light"]   #rt{color:#1a0f00;text-shadow:0 1px 10px rgba(139,105,20,.15)}
+[data-theme="light"]   .rsn{color:#8b6914} [data-theme="light"] .rar{color:rgba(0,0,0,.3)}
+[data-theme="light"]   .rwm{color:rgba(0,0,0,.14)} [data-theme="light"] .rfooter{background:linear-gradient(to top,rgba(232,220,192,.88),transparent)}
+[data-theme="light"]   .rbadge{background:rgba(255,255,255,.72);border-color:rgba(139,105,20,.4);color:#8b6914}
+[data-theme="light"]   .rbis{color:rgba(139,105,20,.6)} [data-theme="light"] #rtr{color:rgba(0,0,0,.5)}
+[data-theme="light"]   .rdiv{background:linear-gradient(90deg,transparent,rgba(139,105,20,.5),transparent)}
+
+[data-theme="emerald"] .rb{background:radial-gradient(circle at 30% 30%,#012a14,#000c06)}
+[data-theme="emerald"] .rgt{background:radial-gradient(ellipse at top,rgba(45,170,107,.13),transparent 70%)}
+[data-theme="emerald"] .rgb2{background:radial-gradient(ellipse at bottom,rgba(45,170,107,.08),transparent 70%)}
+[data-theme="emerald"] #rt{color:#d0f5e8} [data-theme="emerald"] .rsn{color:#6fcf97}
+[data-theme="emerald"] .rbadge{border-color:rgba(45,170,107,.4);color:#6fcf97}
+[data-theme="emerald"] .rbis{color:rgba(45,170,107,.6)} [data-theme="emerald"] .rdiv{background:linear-gradient(90deg,transparent,rgba(45,170,107,.5),transparent)}
+
+[data-theme="navy"]    .rb{background:radial-gradient(circle at 30% 30%,#001a3a,#000818)}
+[data-theme="navy"]    .rgt{background:radial-gradient(ellipse at top,rgba(74,144,217,.13),transparent 70%)}
+[data-theme="navy"]    .rgb2{background:radial-gradient(ellipse at bottom,rgba(74,144,217,.08),transparent 70%)}
+[data-theme="navy"]    #rt{color:#d0e8ff} [data-theme="navy"] .rsn{color:#90c4f0}
+[data-theme="navy"]    .rbadge{border-color:rgba(74,144,217,.4);color:#90c4f0}
+[data-theme="navy"]    .rbis{color:rgba(74,144,217,.6)} [data-theme="navy"] .rdiv{background:linear-gradient(90deg,transparent,rgba(74,144,217,.5),transparent)}
+
+[data-theme="rose"]    .rb{background:radial-gradient(circle at 30% 30%,#280015,#0c0008)}
+[data-theme="rose"]    .rgt{background:radial-gradient(ellipse at top,rgba(217,122,176,.13),transparent 70%)}
+[data-theme="rose"]    .rgb2{background:radial-gradient(ellipse at bottom,rgba(217,122,176,.08),transparent 70%)}
+[data-theme="rose"]    #rt{color:#f5d0e8} [data-theme="rose"] .rsn{color:#e8a0cc}
+[data-theme="rose"]    .rbadge{border-color:rgba(217,122,176,.4);color:#e8a0cc}
+[data-theme="rose"]    .rbis{color:rgba(217,122,176,.6)} [data-theme="rose"] .rdiv{background:linear-gradient(90deg,transparent,rgba(217,122,176,.5),transparent)}
+
+/* ── Frame: lines ── */
+.fl .rframe::before,.fl .rframe::after{content:'';position:absolute;left:12%;right:12%;height:2px;
+  background:linear-gradient(90deg,transparent,currentColor,transparent)}
+.fl .rframe::before{top:9%}.fl .rframe::after{bottom:9%}
+[data-theme="gold"]    .fl .rframe{color:rgba(201,168,76,.6)}
+[data-theme="light"]   .fl .rframe{color:rgba(139,105,20,.5)}
+[data-theme="emerald"] .fl .rframe{color:rgba(45,170,107,.6)}
+[data-theme="navy"]    .fl .rframe{color:rgba(74,144,217,.6)}
+[data-theme="rose"]    .fl .rframe{color:rgba(217,122,176,.6)}
+
+/* ── Particles ── */
+@keyframes fp{0%{transform:translateY(110%) scale(0);opacity:0}10%{opacity:.7}90%{opacity:.2}100%{transform:translateY(-110%) scale(1.5);opacity:0}}
+.pt{position:absolute;border-radius:50%;animation:fp linear infinite;opacity:0}
+
+/* ── Action bar ── */
+.abar{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;justify-content:center}
+.abar .btn{width:auto;padding:7px 15px;font-size:.79rem}
+
+/* ── Info ── */
+.istrip{margin-top:12px;background:rgba(255,255,255,.03);border:1px solid var(--border);
+  border-radius:11px;padding:9px 14px;text-align:center;
+  font-size:.76rem;color:var(--dim);line-height:1.9}
+.istrip strong{color:var(--g)}
+.kbh{display:flex;gap:9px;margin-top:9px;flex-wrap:wrap;justify-content:center}
+.kh{font-size:.67rem;color:var(--dim);display:flex;align-items:center;gap:4px}
+kbd{padding:2px 6px;border-radius:4px;background:rgba(255,255,255,.06);
+  border:1px solid var(--border);font-size:.67rem;font-family:monospace}
+
+/* ── Responsive ── */
+@media(max-width:860px){:root{--pw:290px}}
+@media(max-width:680px){
+  .body{grid-template-columns:1fr;grid-template-rows:auto 1fr;height:auto;overflow:visible}
+  .cp{border-left:none;border-bottom:1px solid var(--border);max-height:52vh}
+  .pv{min-height:80vw;padding:14px}
+  .hdr{padding:0 14px}.hdr-pills{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="hdr">
+  <div class="hdr-brand">
+    <div class="hdr-logo">☽</div>
+    <div>
+      <div class="hdr-title">استوديو ريل القرآن الكريم</div>
+      <div class="hdr-sub">Quran Reel Studio — GitHub / Vercel Ready</div>
+    </div>
+  </div>
+  <div class="hdr-pills">
+    <div class="pill pill-g">✦ مجاني</div>
+    <div class="pill">12 قارئ</div>
+    <div class="pill">5 ترجمات</div>
+    <div class="pill">5 قوالب</div>
+  </div>
+</header>
+
+<div class="body">
+
+<!-- CONTROL PANEL -->
+<aside class="cp">
+  <nav class="tnav">
+    <button class="tbtn active" onclick="tab('ayah')" id="t-ayah"><span class="ti">📖</span>الآية</button>
+    <button class="tbtn" onclick="tab('design')" id="t-design"><span class="ti">🎨</span>التصميم</button>
+    <button class="tbtn" onclick="tab('bg')" id="t-bg"><span class="ti">🌄</span>الخلفية</button>
+    <button class="tbtn" onclick="tab('text')" id="t-text"><span class="ti">🔤</span>النص</button>
+    <button class="tbtn" onclick="tab('export')" id="t-export"><span class="ti">💾</span>تصدير</button>
+  </nav>
+  <div class="tpanels">
+
+    <!-- TAB: الآية -->
+    <div class="tpanel active" id="p-ayah">
+      <div class="ps">
+        <div class="psl">الوضع</div>
+        <div class="tg">
+          <button class="tgb active" id="ms" onclick="mode('s')">آية واحدة</button>
+          <button class="tgb"        id="mr" onclick="mode('r')">نطاق آيات</button>
+        </div>
+        <div class="f">
+          <label>رقم السورة (1–114)</label>
+          <input type="number" id="is" placeholder="مثال: 36 (يس)" min="1" max="114"
+            oninput="hintSurah(this.value)">
+          <div class="hint" id="sh"></div>
+        </div>
+        <div id="sf">
+          <div class="f"><label>رقم الآية</label>
+            <input type="number" id="ia" placeholder="مثال: 1" min="1"></div>
+        </div>
+        <div id="rf" style="display:none">
+          <div class="r2">
+            <div class="f"><label>من آية</label><input type="number" id="i1" placeholder="1" min="1"></div>
+            <div class="f"><label>إلى آية</label><input type="number" id="i2" placeholder="5" min="1"></div>
+          </div>
+          <div style="font-size:.68rem;color:var(--dim);text-align:center;margin-top:-6px">الحد الأقصى 6 آيات</div>
+        </div>
+      </div>
+      <div class="ps">
+        <div class="psl">القارئ</div>
+        <div class="f"><label>الاسم المعروض على الريل</label>
+          <input type="text" id="irn" value="الشيخ مشاري العفاسي"></div>
+        <div class="f"><label>القارئ (للصوت)</label>
+          <select id="ira" onchange="syncReciterName()"></select></div>
+      </div>
+      <div class="ps">
+        <div class="psl">الترجمة</div>
+        <div class="f"><select id="itr">
+          <option value="none">بدون ترجمة</option>
+          <option value="en.sahih">🇬🇧 English — Saheeh International</option>
+          <option value="en.pickthall">🇬🇧 English — Pickthall</option>
+          <option value="fr.hamidullah">🇫🇷 Français — Hamidullah</option>
+          <option value="ur.maududi">🇵🇰 اردو — مودودی</option>
+          <option value="tr.diyanet">🇹🇷 Türkçe — Diyanet</option>
+        </select></div>
+      </div>
+      <div class="smsg" id="st">أدخل الآية واضغط تحميل</div>
+      <button class="btn btn-g" id="lb" onclick="load()">✦ تحميل الآية</button>
+      <button class="btn btn-ghost" style="font-size:.8rem" onclick="rand()">🎲 آية عشوائية</button>
+      <div class="abox" id="ab" style="display:none">
+        <div class="albl">🔊 تلاوة الآية</div>
+        <audio id="ap" controls></audio>
+      </div>
+    </div>
+
+    <!-- TAB: التصميم -->
+    <div class="tpanel" id="p-design">
+      <div class="ps">
+        <div class="psl">القالب اللوني</div>
+        <div class="thg" id="thg"></div>
+      </div>
+      <div class="ps">
+        <div class="psl">نسبة الأبعاد</div>
+        <div class="cg">
+          <div class="chip active" data-r="9/16" onclick="ratio('9/16')">🎬 9:16 ريل</div>
+          <div class="chip"       data-r="1/1"   onclick="ratio('1/1')">📷 1:1 مربع</div>
+          <div class="chip"       data-r="4/5"   onclick="ratio('4/5')">🖼 4:5 بورتريه</div>
+        </div>
+      </div>
+      <div class="ps">
+        <div class="psl">إطار الريل</div>
+        <div class="fg">
+          <div class="fc active" data-f="corners" onclick="frame('corners')"><span class="fi">⊞</span>زوايا</div>
+          <div class="fc"        data-f="arch"    onclick="frame('arch')"><span class="fi">🕌</span>قوس</div>
+          <div class="fc"        data-f="lines"   onclick="frame('lines')"><span class="fi">═</span>خطوط</div>
+          <div class="fc"        data-f="none"    onclick="frame('none')"><span class="fi">○</span>بدون</div>
+        </div>
+      </div>
+      <div class="ps">
+        <div class="psl">تأثيرات بصرية</div>
+        <div class="srow"><label>جزيئات متحركة</label>
+          <label class="sw-wrap"><input type="checkbox" id="swp" checked onchange="sfx('p',this.checked)"><span class="sw-t"></span></label></div>
+        <div class="srow"><label>تأثير فينيت</label>
+          <label class="sw-wrap"><input type="checkbox" id="swv" onchange="sfx('v',this.checked)"><span class="sw-t"></span></label></div>
+        <div class="srow"><label>شبكة هندسية</label>
+          <label class="sw-wrap"><input type="checkbox" id="swg" checked onchange="sfx('g',this.checked)"><span class="sw-t"></span></label></div>
+        <div class="srow"><label>إظهار البسملة</label>
+          <label class="sw-wrap"><input type="checkbox" id="swb" checked onchange="upBis()"><span class="sw-t"></span></label></div>
+      </div>
+    </div>
+
+    <!-- TAB: الخلفية -->
+    <div class="tpanel" id="p-bg">
+      <div class="ps">
+        <div class="psl">نوع الخلفية</div>
+        <div class="tg">
+          <button class="tgb active" id="btc" onclick="bgtype('color')">🎨 ألوان</button>
+          <button class="tgb"        id="btv" onclick="bgtype('video')">🎬 فيديو طبيعة</button>
+        </div>
+      </div>
+      <div id="bcp">
+        <div class="psl">خلفيات لونية</div>
+        <div class="dg" id="cd"></div>
+      </div>
+      <div id="bvp" style="display:none">
+        <div class="psl">فيديو طبيعة</div>
+        <div class="cg" id="vc"></div>
+        <div class="psl" style="margin-top:12px">كثافة الظلام</div>
+        <div class="sr">
+          <span class="sl">الظلام</span>
+          <input type="range" id="ovsl" min="0" max="88" value="52" oninput="ovrl(this.value)">
+          <span class="sv" id="ovv">52%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: النص -->
+    <div class="tpanel" id="p-text">
+      <div class="ps">
+        <div class="psl">حجم النص القرآني</div>
+        <div class="tg">
+          <button class="tgb active" id="fsa" onclick="fsize('auto')">تلقائي</button>
+          <button class="tgb"        id="fss" onclick="fsize('s')">صغير</button>
+          <button class="tgb"        id="fsm" onclick="fsize('m')">وسط</button>
+          <button class="tgb"        id="fsl" onclick="fsize('l')">كبير</button>
+        </div>
+      </div>
+      <div class="ps">
+        <div class="psl">نوع الخط</div>
+        <div class="cg" id="fc">
+          <div class="chip active" data-f="Amiri Quran"     onclick="fnt('Amiri Quran')">أميري قرآن</div>
+          <div class="chip"        data-f="Scheherazade New" onclick="fnt('Scheherazade New')">شهرزاد</div>
+          <div class="chip"        data-f="Amiri"            onclick="fnt('Amiri')">أميري كلاسيك</div>
+        </div>
+      </div>
+      <div class="ps">
+        <div class="psl">حجم الترجمة</div>
+        <div class="sr">
+          <span class="sl">الحجم</span>
+          <input type="range" id="tssl" min="9" max="16" value="11" oninput="tsz(this.value)">
+          <span class="sv" id="tsv">11px</span>
+        </div>
+      </div>
+      <div class="ps">
+        <div class="psl">علامة مائية (اختياري)</div>
+        <div class="f">
+          <input type="text" id="iwm" placeholder="@اسمك | وجود ويب"
+            oninput="upWm(this.value)">
+        </div>
+      </div>
+      <div class="ps">
+        <div class="psl">سطر دعاء / تعليق (اختياري)</div>
+        <div class="f">
+          <textarea id="icap" placeholder="مثال: اللهم اجعل القرآن ربيع قلوبنا" rows="2"
+            oninput="upCap(this.value)"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: تصدير -->
+    <div class="tpanel" id="p-export">
+      <div class="tip">💡 تُصدَّر الصورة بدقة <strong>3×</strong> عالية الجودة (1080×1920 لـ 9:16) جاهزة مباشرةً للنشر</div>
+      <div class="stg" id="stg">
+        <div class="st"><div class="sv2" id="es1">—</div><div class="sl2">السورة</div></div>
+        <div class="st"><div class="sv2" id="es2">—</div><div class="sl2">الآية</div></div>
+        <div class="st"><div class="sv2" id="es3">—</div><div class="sl2">كلمة</div></div>
+        <div class="st"><div class="sv2" id="es4">—</div><div class="sl2">حرف</div></div>
+      </div>
+      <button class="btn btn-g"     id="dlb" onclick="dlPNG()" disabled>⤓ تحميل PNG عالي الجودة</button>
+      <button class="btn btn-ghost" id="cpb" onclick="cpText()" disabled>📋 نسخ نص الآية</button>
+      <button class="btn btn-ghost" id="shb" onclick="shr()" style="display:none">🔗 مشاركة</button>
+      <div class="smsg" id="est"></div>
+      <div class="tip" style="margin-top:12px;font-size:.73rem;line-height:2.1">
+        📱 <strong>إنستغرام ريل / تيك توك / يوتيوب شورت:</strong> 9:16<br>
+        📷 <strong>إنستغرام بوست / تويتر:</strong> 1:1 أو 4:5<br>
+        🟡 <strong>سناب شات:</strong> 9:16<br>
+        ✅ الملف جاهز للنشر مباشرةً دون تعديل
+      </div>
+    </div>
+
+  </div>
+</aside>
+
+<!-- PREVIEW -->
+<section class="pv">
+  <div class="rbar">
+    <button class="rbtn active" data-ratio="9/16" onclick="ratio('9/16')"><span class="ri"></span>9:16</button>
+    <button class="rbtn" data-ratio="1/1"  onclick="ratio('1/1')"><span class="ri"></span>1:1</button>
+    <button class="rbtn" data-ratio="4/5"  onclick="ratio('4/5')"><span class="ri"></span>4:5</button>
+  </div>
+
+  <div id="reel" data-theme="gold">
+    <div class="rb" id="rb"></div>
+    <video id="rv" autoplay muted loop playsinline></video>
+    <div class="ro" id="ro" style="background:rgba(0,0,0,.52)"></div>
+    <div class="rg" id="rg"></div>
+    <div class="rpa" id="rpa"></div>
+    <div class="rvi" id="rvi"></div>
+    <div class="rgt"></div><div class="rgb2"></div>
+    <div class="rframe" id="rframe"></div>
+    <div class="rtop">
+      <div class="rbadge">☽ <span id="rrn">القارئ</span></div>
+      <div class="rbis" id="rbis"></div>
+    </div>
+    <div class="rdiv"></div>
+    <div class="rcontent">
+      <div id="rt" class="ph">﴿ أدخل رقم السورة والآية<br>ثم اضغط تحميل الآية ﴾</div>
+      <div id="rtr"></div>
+      <div id="rcap"></div>
+    </div>
+    <div class="rfooter">
+      <span class="rsn" id="rsn">سورة ...</span>
+      <span class="rar" id="rar">آية : —</span>
+      <span class="rwm" id="rwm"></span>
+    </div>
+  </div>
+
+  <div class="abar">
+    <button class="btn btn-g    btn-sm" onclick="load()">↻ تحديث</button>
+    <button class="btn btn-ghost btn-sm" onclick="dlPNG()"  id="dlb2" disabled>⤓ PNG</button>
+    <button class="btn btn-ghost btn-sm" onclick="cpText()" id="cpb2" disabled>📋 نسخ</button>
+    <button class="btn btn-ghost btn-sm" onclick="rand()">🎲 عشوائي</button>
+  </div>
+
+  <div class="istrip" id="is">اضغط <strong>تحميل الآية</strong> للمعاينة</div>
+
+  <div class="kbh">
+    <div class="kh"><kbd>Enter</kbd>تحميل</div>
+    <div class="kh"><kbd>R</kbd>عشوائي</div>
+    <div class="kh"><kbd>D</kbd>تحميل PNG</div>
+    <div class="kh"><kbd>C</kbd>نسخ</div>
+  </div>
+</section>
+</div>
+
+<script>
+/* ══════════════════════════════════════════════════
+   DATA
+══════════════════════════════════════════════════ */
+const RECITERS=[
+  {id:'ar.alafasy',            n:'مشاري العفاسي'},
+  {id:'ar.abdurrahmaansudais', n:'عبد الرحمن السديس'},
+  {id:'ar.husary',             n:'محمود خليل الحصري'},
+  {id:'ar.minshawi',           n:'محمد صديق المنشاوي'},
+  {id:'ar.saoodshuraym',       n:'سعود الشريم'},
+  {id:'ar.mahermuaiqly',       n:'ماهر المعيقلي'},
+  {id:'ar.abdullahbasfar',     n:'عبد الله بصفر'},
+  {id:'ar.abdusamad',          n:'عبد الباسط عبد الصمد'},
+  {id:'ar.ahmedajamy',         n:'أحمد العجمي'},
+  {id:'ar.hanirifai',          n:'هاني الرفاعي'},
+  {id:'ar.shaatree',           n:'أبو بكر الشاطري'},
+  {id:'ar.ibrahimakhdar',      n:'إبراهيم الأخضر'},
+];
+const THEMES=[
+  {id:'gold',    n:'الذهبي',  s:'radial-gradient(135deg,#c9a84c,#060810)'},
+  {id:'light',   n:'المنوّر', s:'radial-gradient(135deg,#e8dfc8,#8b6914)'},
+  {id:'emerald', n:'الزمردي', s:'radial-gradient(135deg,#2daa6b,#000c06)'},
+  {id:'navy',    n:'الليلي',  s:'radial-gradient(135deg,#4a90d9,#000818)'},
+  {id:'rose',    n:'الوردي',  s:'radial-gradient(135deg,#d97ab0,#0c0008)'},
+];
+const BGCOLORS=[
+  {b:'radial-gradient(circle at 30% 30%,#1a1030,#060810)',n:'كوني'},
+  {b:'radial-gradient(circle at 30% 30%,#1a0a00,#0a0600)',n:'بني'},
+  {b:'radial-gradient(circle at 30% 30%,#001a10,#000a06)',n:'أخضر'},
+  {b:'radial-gradient(circle at 30% 30%,#1a0010,#080006)',n:'أرجواني'},
+  {b:'radial-gradient(circle at 30% 30%,#0a0a0a,#000000)',n:'أسود'},
+  {b:'radial-gradient(circle at 30% 30%,#001528,#000a18)',n:'نيلي'},
+  {b:'radial-gradient(circle at 30% 30%,#1a1500,#0a0800)',n:'ذهبي'},
+  {b:'linear-gradient(160deg,#1a0a20,#0a0030)',           n:'بنفسجي'},
+];
+const VIDEOS=[
+  {u:'https://cdn.coverr.co/videos/coverr-green-forest-trees-1569/1080p.mp4',n:'🌿 غابة'},
+  {u:'https://cdn.coverr.co/videos/coverr-calm-ocean-waves-1554/1080p.mp4',  n:'🌊 بحر'},
+  {u:'https://cdn.coverr.co/videos/coverr-mountain-landscape-9234/1080p.mp4',n:'🏔 جبال'},
+  {u:'https://cdn.coverr.co/videos/coverr-starry-night-sky-7542/1080p.mp4',  n:'🌌 سماء'},
+  {u:'https://cdn.coverr.co/videos/coverr-flowers-in-a-field-1506/1080p.mp4',n:'🌸 حديقة'},
+  {u:'https://cdn.coverr.co/videos/coverr-rain-drops-on-window-1548/1080p.mp4',n:'🌧 مطر'},
+];
+const AC=[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
+const SN=["الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس","هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه","الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم","لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق","الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة","الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج","نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس","التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد","الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات","القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"];
+
+/* STATE */
+const S={m:'s',surah:null,a1:0,a2:0,txt:'',tr:'',sn:'',sne:'',tot:0,
+  audio:'',theme:'gold',frame:'corners',ratio:'9/16',
+  bgt:'color',bci:0,bvi:0,p:true,v:false,g:true,bis:true,
+  fs:'auto',font:'Amiri Quran',tsz:11,wm:'',cap:'',loaded:false};
+
+/* ══════════════════════════════════════════════════
+   INIT
+══════════════════════════════════════════════════ */
+function init(){
+  // Reciters
+  const sel=document.getElementById('ira');
+  RECITERS.forEach(r=>{const o=document.createElement('option');o.value=r.id;o.textContent=r.n;sel.appendChild(o)});
+  // Themes
+  const tg=document.getElementById('thg');
+  THEMES.forEach(t=>{
+    const c=document.createElement('div');c.className='thc'+(t.id==='gold'?' active':'');
+    c.dataset.theme=t.id;c.innerHTML=`<div class="sw" style="background:${t.s}"></div>${t.n}`;
+    c.onclick=()=>theme(t.id);tg.appendChild(c);
+  });
+  // Colors
+  const cg=document.getElementById('cd');
+  BGCOLORS.forEach((c,i)=>{
+    const d=document.createElement('div');d.className='dot'+(i===0?' active':'');
+    d.style.background=c.b;d.title=c.n;d.dataset.i=i;d.onclick=()=>bgclr(i);cg.appendChild(d);
+  });
+  // Videos
+  const vg=document.getElementById('vc');
+  VIDEOS.forEach((v,i)=>{
+    const c=document.createElement('div');c.className='chip'+(i===0?' active':'');
+    c.dataset.i=i;c.textContent=v.n;c.onclick=()=>bgvid(i);vg.appendChild(c);
+  });
+  if(navigator.share) document.getElementById('shb').style.display='';
+  frame('corners');
+  spawn();
+  requestAnimationFrame(()=>ratio('9/16'));
+}
+
+/* ══════════════════════════════════════════════════
+   FETCH
+══════════════════════════════════════════════════ */
+async function load(){
+  const s=parseInt(document.getElementById('is').value);
+  const rec=document.getElementById('ira').value;
+  const tr=document.getElementById('itr').value;
+  if(!s||s<1||s>114){st('⚠ رقم السورة يجب أن يكون بين 1 و 114','err');return}
+  let a1,a2;
+  if(S.m==='s'){
+    a1=a2=parseInt(document.getElementById('ia').value);
+    if(!a1||a1<1){st('⚠ أدخل رقم الآية','err');return}
+  } else {
+    a1=parseInt(document.getElementById('i1').value);
+    a2=parseInt(document.getElementById('i2').value);
+    if(!a1||!a2||a1>a2||a2-a1>5){st('⚠ نطاق غير صالح (الحد الأقصى 6 آيات)','err');return}
+  }
+  const btn=document.getElementById('lb');
+  btn.innerHTML='<span class="spin"></span> جارٍ التحميل...';btn.disabled=true;
+  st('<span class="spin"></span> جارٍ الجلب...','ld');
+  try{
+    let txt='',trt='',sn='',sne='',tot=0,aud='';
+    const eds=tr==='none'?rec:`${rec},${tr}`;
+    for(let i=a1;i<=a2;i++){
+      const r=await fetch(`https://api.alquran.cloud/v1/ayah/${s}:${i}/editions/${eds}`);
+      const d=await r.json();
+      if(d.code!==200) throw new Error(d.status||'API Error');
+      const arr=d.data;
+      const ar=Array.isArray(arr)?arr[0]:arr;
+      const trk=Array.isArray(arr)&&arr.length>1?arr[1]:null;
+      txt+=ar.text+' ﴿'+an(ar.numberInSurah)+'﴾ ';
+      if(trk) trt+=trk.text+' ';
+      if(i===a1){sn=ar.surah.name;sne=ar.surah.englishName;tot=ar.surah.numberOfAyahs;aud=ar.audio}
+    }
+    Object.assign(S,{txt:txt.trim(),tr:trt.trim(),sn,sne,tot,a1,a2,audio:aud,loaded:true,surah:s});
+    render();enableEx();stats();
+    const ap=document.getElementById('ap');
+    ap.src=aud;ap.load();
+    document.getElementById('ab').style.display='';
+    setTimeout(()=>ap.play().catch(()=>{}),300);
+    st(`✓ تم تحميل ${sn} — آية ${a1}${a1!==a2?'–'+a2:''}  (${tot} آية)`,'ok');
+  }catch(e){st('✗ '+e.message,'err')}
+  finally{btn.innerHTML='✦ تحميل الآية';btn.disabled=false}
+}
+
+/* ══════════════════════════════════════════════════
+   RENDER
+══════════════════════════════════════════════════ */
+function render(){
+  if(!S.loaded) return;
+  const el=document.getElementById('rt');
+  el.className='';el.innerHTML=S.txt;
+  const len=S.txt.length;
+  let fs={auto:len>300?'13px':len>180?'16px':len>90?'19px':'22px',s:'14px',m:'18px',l:'22px'}[S.fs];
+  el.style.fontSize=fs;
+  el.style.fontFamily=`'${S.font}',serif`;
+  const tr=document.getElementById('rtr');
+  if(S.tr){tr.textContent=S.tr;tr.style.display='';tr.style.fontSize=S.tsz+'px';
+    tr.style.direction=S.tr.match(/[\u0600-\u06FF]/)?'rtl':'ltr'}
+  else tr.style.display='none';
+  const cap=document.getElementById('rcap');
+  S.cap?(cap.textContent=S.cap,cap.style.display=''):cap.style.display='none';
+  document.getElementById('rrn').textContent=document.getElementById('irn').value||'القارئ';
+  document.getElementById('rsn').textContent=S.sn;
+  document.getElementById('rar').textContent=S.a1===S.a2?`آية : ${S.a1}`:`الآيات : ${S.a1}–${S.a2}`;
+  upBis();upWm(S.wm);applyBg();
+  if(S.p) spawn(); else document.getElementById('rpa').innerHTML='';
+}
+
+function upBis(){
+  const sw=document.getElementById('swb'),bis=document.getElementById('rbis');
+  const s=parseInt(document.getElementById('is').value);
+  bis.textContent=(sw&&sw.checked&&S.loaded&&s!==1&&s!==9&&S.a1===1)
+    ?'بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ':'';
+}
+
+/* ══════════════════════════════════════════════════
+   BACKGROUND
+══════════════════════════════════════════════════ */
+function applyBg(){
+  const bg=document.getElementById('rb'),v=document.getElementById('rv'),o=document.getElementById('ro');
+  if(S.bgt==='color'){
+    bg.style.display='';bg.style.background=BGCOLORS[S.bci].b;
+    v.style.display='none';o.style.display='none';
+    if(!v.paused){v.pause();v.src=''}
+  } else {
+    bg.style.display='none';v.style.display='';o.style.display='';
+    const src=VIDEOS[S.bvi].u;
+    if(v.getAttribute('ds')!==src){v.setAttribute('ds',src);v.src=src;v.load();v.play().catch(()=>{})}
+  }
+}
+function bgtype(t){
+  S.bgt=t;
+  document.getElementById('btc').classList.toggle('active',t==='color');
+  document.getElementById('btv').classList.toggle('active',t==='video');
+  document.getElementById('bcp').style.display=t==='color'?'':'none';
+  document.getElementById('bvp').style.display=t==='video'?'':'none';
+  applyBg();
+}
+function bgclr(i){S.bci=i;document.querySelectorAll('#cd .dot').forEach((d,j)=>d.classList.toggle('active',j===i));applyBg()}
+function bgvid(i){S.bvi=i;document.querySelectorAll('#vc .chip').forEach((c,j)=>c.classList.toggle('active',j===i));
+  S.bgt='video';document.getElementById('rv').setAttribute('ds','');applyBg()}
+function ovrl(v){document.getElementById('ovv').textContent=v+'%';document.getElementById('ro').style.background=`rgba(0,0,0,${v/100})`}
+
+/* ══════════════════════════════════════════════════
+   THEME / FRAME / RATIO
+══════════════════════════════════════════════════ */
+function theme(id){S.theme=id;document.getElementById('reel').dataset.theme=id;
+  document.querySelectorAll('.thc').forEach(c=>c.classList.toggle('active',c.dataset.theme===id))}
+
+function frame(f){
+  S.frame=f;
+  document.querySelectorAll('.fc').forEach(c=>c.classList.toggle('active',c.dataset.f===f));
+  const reel=document.getElementById('reel'),fr=document.getElementById('rframe');
+  reel.classList.remove('fl');fr.innerHTML='';
+  if(f==='corners'){
+    const mk=(pos,tf)=>`<div style="position:absolute;${pos};width:26px;height:26px;transform:${tf};opacity:.4"><svg viewBox="0 0 28 28" fill="none"><path d="M28 2L2 2L2 28" stroke="var(--g)" stroke-width="1.5" stroke-linecap="round"/><circle cx="2" cy="2" r="2" fill="var(--g)"/></svg></div>`;
+    fr.innerHTML=mk('top:11px;right:11px','none')+mk('top:11px;left:11px','scaleX(-1)')+mk('bottom:11px;right:11px','scaleY(-1)')+mk('bottom:11px;left:11px','scale(-1)');
+  } else if(f==='lines'){
+    reel.classList.add('fl');
+  } else if(f==='arch'){
+    fr.innerHTML=`<svg style="position:absolute;top:0;left:0;width:100%;height:42%;opacity:.22;overflow:visible" viewBox="0 0 200 100" preserveAspectRatio="none"><path d="M18,100 Q100,-22 182,100" stroke="var(--g)" stroke-width=".8" fill="none"/><path d="M28,100 Q100,-10 172,100" stroke="var(--g)" stroke-width=".4" fill="none" opacity=".5"/></svg><svg style="position:absolute;bottom:0;left:0;width:100%;height:42%;opacity:.22;overflow:visible;transform:rotate(180deg)" viewBox="0 0 200 100" preserveAspectRatio="none"><path d="M18,100 Q100,-22 182,100" stroke="var(--g)" stroke-width=".8" fill="none"/></svg>`;
+  }
+}
+
+function ratio(r){
+  S.ratio=r;
+  document.querySelectorAll('[data-r]').forEach(c=>c.classList.toggle('active',c.dataset.r===r));
+  document.querySelectorAll('.rbtn').forEach(b=>b.classList.toggle('active',b.dataset.ratio===r));
+  const reel=document.getElementById('reel'),pv=document.querySelector('.pv');
+  const sw=Math.max(pv.clientWidth-60,220),sh=Math.max(pv.clientHeight-180,300);
+  let w,h;
+  if(r==='9/16'){w=Math.min(sw,340);h=w*16/9;if(h>sh){h=sh;w=h*9/16}}
+  else if(r==='1/1'){w=h=Math.min(sw,sh,390)}
+  else{w=Math.min(sw,360);h=w*5/4;if(h>sh){h=sh;w=h*4/5}}
+  reel.style.width=Math.round(w)+'px';reel.style.height=Math.round(h)+'px';
+}
+
+/* ══════════════════════════════════════════════════
+   EFFECTS & TEXT
+══════════════════════════════════════════════════ */
+function sfx(k,v){
+  if(k==='p'){S.p=v;v?spawn():document.getElementById('rpa').innerHTML=''}
+  if(k==='v'){S.v=v;document.getElementById('rvi').style.display=v?'':'none'}
+  if(k==='g'){S.g=v;document.getElementById('rg').style.display=v?'':'none'}
+}
+function spawn(){
+  const c=document.getElementById('rpa');c.innerHTML='';
+  const cl=['rgba(201,168,76,.5)','rgba(240,208,128,.35)','rgba(255,255,255,.25)'];
+  for(let i=0;i<20;i++){
+    const p=document.createElement('div');p.className='pt';
+    const s=Math.random()*3+1;
+    p.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;background:${cl[Math.floor(Math.random()*3)]};animation-duration:${4+Math.random()*8}s;animation-delay:${Math.random()*8}s`;
+    c.appendChild(p);
+  }
+}
+function mode(m){S.m=m;document.getElementById('ms').classList.toggle('active',m==='s');document.getElementById('mr').classList.toggle('active',m==='r');document.getElementById('sf').style.display=m==='s'?'':'none';document.getElementById('rf').style.display=m==='r'?'':'none'}
+function fsize(k){S.fs=k;['a','s','m','l'].forEach(x=>document.getElementById('fs'+x).classList.toggle('active',x===k));if(S.loaded)render()}
+function fnt(f){S.font=f;document.querySelectorAll('#fc .chip').forEach(c=>c.classList.toggle('active',c.dataset.f===f));if(S.loaded)document.getElementById('rt').style.fontFamily=`'${f}',serif`}
+function tsz(v){S.tsz=parseInt(v);document.getElementById('tsv').textContent=v+'px';document.getElementById('rtr').style.fontSize=v+'px'}
+function upWm(v){S.wm=v;document.getElementById('rwm').textContent=v}
+function upCap(v){S.cap=v;const el=document.getElementById('rcap');v?(el.textContent=v,el.style.display=''):el.style.display='none'}
+function hintSurah(v){const n=parseInt(v);const el=document.getElementById('sh');el.textContent=(n>=1&&n<=114)?SN[n-1]:''}
+function syncReciterName(){const id=document.getElementById('ira').value;const r=RECITERS.find(x=>x.id===id);if(r)document.getElementById('irn').value=r.n}
+
+/* ══════════════════════════════════════════════════
+   EXPORT
+══════════════════════════════════════════════════ */
+function enableEx(){['dlb','cpb','dlb2','cpb2'].forEach(id=>{const el=document.getElementById(id);if(el)el.disabled=false})}
+function stats(){
+  document.getElementById('es1').textContent=S.sn||'—';
+  document.getElementById('es2').textContent=S.a1===S.a2?S.a1:`${S.a1}–${S.a2}`;
+  document.getElementById('es3').textContent=S.txt.split(/\s+/).filter(Boolean).length;
+  document.getElementById('es4').textContent=S.txt.replace(/\s/g,'').length;
+  document.getElementById('is').innerHTML=`📖 <strong>${S.sn}</strong> — ${S.sne}<br>آية ${S.a1}${S.a1!==S.a2?'–'+S.a2:''} من <strong>${S.tot}</strong> آية`;
+}
+async function dlPNG(){
+  if(!S.loaded)return;
+  const btn=document.getElementById('dlb'),orig=btn.innerHTML;
+  btn.innerHTML='<span class="spin"></span> جارٍ الإنشاء...';btn.disabled=true;
+  stex('<span class="spin"></span> يُنشئ الصورة...','ld');
+  try{
+    const c=await html2canvas(document.getElementById('reel'),{
+      scale:3,useCORS:true,allowTaint:true,backgroundColor:null,logging:false,
+      ignoreElements:el=>el.tagName==='VIDEO'});
+    const a=document.createElement('a');
+    a.download=`quran-${S.sn}-${S.a1}.png`;a.href=c.toDataURL('image/png',1);a.click();
+    stex('✓ تم الحفظ بنجاح!','ok');
+  }catch(e){stex('✗ فشل إنشاء الصورة','err')}
+  finally{btn.innerHTML=orig;btn.disabled=false}
+}
+function cpText(){
+  if(!S.txt)return;
+  const t=S.txt+(S.sn?`\n﴿${S.sn} — آية ${S.a1}﴾`:'');
+  navigator.clipboard.writeText(t).then(()=>stex('✓ تم النسخ','ok')).catch(()=>{
+    const ta=document.createElement('textarea');ta.value=t;
+    document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);
+    stex('✓ تم النسخ','ok');
+  });
+}
+async function shr(){if(!navigator.share||!S.loaded)return;try{await navigator.share({title:'آية قرآنية',text:S.txt+'\n— '+S.sn})}catch(e){}}
+
+/* ══════════════════════════════════════════════════
+   UTILS
+══════════════════════════════════════════════════ */
+function an(n){return String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])}
+function st(m,t){const el=document.getElementById('st');el.className='smsg '+(t||'');el.innerHTML=m}
+function stex(m,t){const el=document.getElementById('est');el.className='smsg '+(t||'');el.innerHTML=m}
+function tab(n){document.querySelectorAll('.tbtn').forEach(b=>b.classList.toggle('active',b.id==='t-'+n));document.querySelectorAll('.tpanel').forEach(p=>p.classList.toggle('active',p.id==='p-'+n))}
+async function rand(){
+  const si=Math.floor(Math.random()*114),s=si+1,a=Math.floor(Math.random()*AC[si])+1;
+  document.getElementById('is').value=s;document.getElementById('ia').value=a;
+  hintSurah(s);mode('s');await load();
+}
+window.addEventListener('resize',()=>ratio(S.ratio));
+document.addEventListener('keydown',e=>{
+  if(['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return;
+  if(e.key==='Enter')load();
+  if(e.key==='r'||e.key==='R')rand();
+  if(e.key==='d'||e.key==='D'){if(S.loaded)dlPNG()}
+  if(e.key==='c'||e.key==='C')cpText();
+});
+init();
+</script>
+</body>
+</html>
