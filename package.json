@@ -1,0 +1,34 @@
+{
+  "name": "quran-reel-studio",
+  "version": "2.0.0",
+  "description": "استوديو ريل القرآن الكريم - صانع محتوى قرآني احترافي للسوشيال ميديا",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx serve .",
+    "build": "echo 'Static site - no build needed'",
+    "preview": "npx serve ."
+  },
+  "keywords": [
+    "quran",
+    "islamic",
+    "reel",
+    "social-media",
+    "content-creator",
+    "arabic",
+    "تلاوة",
+    "قرآن"
+  ],
+  "author": "Quran Reel Studio Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/username/quran-reel-studio.git"
+  },
+  "bugs": {
+    "url": "https://github.com/username/quran-reel-studio/issues"
+  },
+  "homepage": "https://quran-reel-studio.vercel.app",
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

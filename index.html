@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>استوديو ريل القرآن الكريم | Quran Reel Studio</title>
+  <meta name="description" content="صانع ريلات قرآنية احترافية للسوشيال ميديا — مجاني بالكامل">
+  <meta name="keywords" content="قرآن, ريل, تلاوة, سوشيال ميديا, إسلامي, تصميم">
+  <meta name="author" content="Quran Reel Studio">
+  <meta name="theme-color" content="#c9a84c">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="استوديو ريل القرآن">
+  <meta property="og:description" content="أنشئ ريلات قرآنية احترافية لإنستغرام وتيك توك وسناب">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="./assets/og-image.png">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☽</text></svg>">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css">
+  
+  <!-- External Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+</head>
+<body>
+  <!-- Header -->
+  <header class="hdr">
+    <div class="hdr-brand">
+      <div class="hdr-logo">☽</div>
+      <div>
+        <div class="hdr-title">استوديو ريل القرآن الكريم</div>
+        <div class="hdr-sub">Quran Reel Studio — Professional Islamic Content</div>
+      </div>
+    </div>
+    <div class="hdr-pills">
+      <div class="pill pill-g">✦ مجاني</div>
+      <div class="pill">12 قارئ</div>
+      <div class="pill">5 ترجمات</div>
+      <div class="pill">5 قوالب</div>
+    </div>
+  </header>
+
+  <div class="body">
+    <!-- Control Panel -->
+    <aside class="cp">
+      <nav class="tnav">
+        <button class="tbtn active" data-tab="ayah"><span class="ti">📖</span>الآية</button>
+        <button class="tbtn" data-tab="design"><span class="ti">🎨</span>التصميم</button>
+        <button class="tbtn" data-tab="bg"><span class="ti">🌄</span>الخلفية</button>
+        <button class="tbtn" data-tab="text"><span class="ti">🔤</span>النص</button>
+        <button class="tbtn" data-tab="export"><span class="ti">💾</span>تصدير</button>
+      </nav>
+      
+      <div class="tpanels">
+        <!-- TAB: الآية -->
+        <div class="tpanel active" id="p-ayah">
+          <div class="ps">
+            <div class="psl">الوضع</div>
+            <div class="tg">
+              <button class="tgb active" data-mode="single">آية واحدة</button>
+              <button class="tgb" data-mode="range">نطاق آيات</button>
+            </div>
+            <div class="f">
+              <label>رقم السورة (1–114)</label>
+              <input type="number" id="is" placeholder="مثال: 36 (يس)" min="1" max="114">
+              <div class="hint" id="sh"></div>
+            </div>
+            <div id="sf">
+              <div class="f">
+                <label>رقم الآية</label>
+                <input type="number" id="ia" placeholder="مثال: 1" min="1">
+              </div>
+            </div>
+            <div id="rf" style="display:none">
+              <div class="r2">
+                <div class="f"><label>من آية</label><input type="number" id="i1" placeholder="1" min="1"></div>
+                <div class="f"><label>إلى آية</label><input type="number" id="i2" placeholder="5" min="1"></div>
+              </div>
+              <div class="hint-center">الحد الأقصى 6 آيات</div>
+            </div>
+          </div>
+          
+          <div class="ps">
+            <div class="psl">القارئ</div>
+            <div class="f">
+              <label>الاسم المعروض على الريل</label>
+              <input type="text" id="irn" value="الشيخ مشاري العفاسي">
+            </div>
+            <div class="f">
+              <label>القارئ (للصوت)</label>
+              <select id="ira"></select>
+            </div>
+          </div>
+          
+          <div class="ps">
+            <div class="psl">الترجمة</div>
+            <div class="f">
+              <select id="itr">
+                <option value="none">بدون ترجمة</option>
+                <option value="en.sahih">🇬🇧 English — Saheeh International</option>
+                <option value="en.pickthall">🇬🇧 English — Pickthall</option>
+                <option value="fr.hamidullah">🇫🇷 Français — Hamidullah</option>
+                <option value="ur.maududi">🇵🇰 اردو — مودودی</option>
+                <option value="tr.diyanet">🇹🇷 Türkçe — Diyanet</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="smsg" id="st">أدخل الآية واضغط تحميل</div>
+          <button class="btn btn-g" id="lb">✦ تحميل الآية</button>
+          <button class="btn btn-ghost" id="rand-btn">🎲 آية عشوائية</button>
+          
+          <div class="abox" id="ab" style="display:none">
+            <div class="albl">🔊 تلاوة الآية</div>
+            <audio id="ap" controls></audio>
+          </div>
+        </div>
+
+        <!-- TAB: التصميم -->
+        <div class="tpanel" id="p-design">
+          <div class="ps">
+            <div class="psl">القالب اللوني</div>
+            <div class="thg" id="thg"></div>
+          </div>
+          
+          <div class="ps">
+            <div class="psl">نسبة الأبعاد</div>
+            <div class="cg" id="ratio-chips">
+              <div class="chip active" data-ratio="9/16">🎬 9:16 ريل</div>
+              <div class="chip" data-ratio="1/1">📷 1:1 مربع</div>
+              <div class="chip" data-ratio="4/5">🖼 4:5 بورتريه</div>
+            </div>
+          </div>
+          
+          <div class="ps">
+            <div class="psl">إطار الريل</div>
+            <div class="fg" id="frame-chips">
+              <div class="fc active" data-frame="corners"><span class="fi">⊞</span>زوايا</div>
+              <div class="fc" data-frame="arch"><span class="fi">🕌</span>قوس</div>
+              <div class="fc" data-frame="lines"><span class="fi">═</span>خطوط</div>
+              <div class="fc" data-frame="none"><span class="fi">○</span>بدون</div>
+            </div>
+          </div>
+          
+          <div class="ps">
+            <div class="psl">تأثيرات بصرية</div>
+            <div class="srow"><label>جزيئات متحركة</label><label class="sw-wrap"><input type="checkbox" id="swp" checked><span class="sw-t"></span></label></div>
+            <div class="srow"><label>تأثير فينيت</label><label class="sw-wrap"><input type="checkbox" id="swv"><span class="sw-t"></span></label></div>
+            <div class="srow"><label>شبكة هندسية</label><label class="sw-wrap"><input type="checkbox" id="swg" checked><span class="sw-t"></span></label></div>
+            <div class="srow"><label>إظهار البسملة</label><label class="sw-wrap"><input type="checkbox" id="swb" checked><span class="sw-t"></span></label></div>
+          </div>
+        </div>
+
+        <!-- TAB: الخلفية -->
+        <div class="tpanel" id="p-bg">
+          <div class="ps">
+            <div class="psl">نوع الخلفية</div>
+            <div class="tg">
+              <button class="tgb active" data-bgtype="color">🎨 ألوان</button>
+              <button class="tgb" data-bgtype="video">🎬 فيديو طبيعة</button>
+            </div>
+          </div>
+          
+          <div id="bcp">
+            <div class="psl">خلفيات لونية</div>
+            <div class="dg" id="cd"></div>
+          </div>
+          
+          <div id="bvp" style="display:none">
+            <div class="psl">فيديو طبيعة</div>
+            <div class="cg" id="vc"></div>
+            <div class="psl" style="margin-top:12px">كثافة الظلام</div>
+            <div class="sr">
+              <span class="sl">الظلام</span>
+              <input type="range" id="ovsl" min="0" max="88" value="52">
+              <span class="sv" id="ovv">52%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: النص -->
+        <div class="tpanel" id="p-text">
+          <div class="ps">
+            <div class="psl">حجم النص القرآني</div>
+            <div class="tg" id="fsize-group">
+              <button class="tgb active" data-fsize="auto">تلقائي</button>
+              <button class="tgb" data-fsize="s">صغير</button>
+              <button class="tgb" data-fsize="m">وسط</button>
+              <button class="tgb" data-fsize="l">كبير</button>
+            </div>
+          </div>
+          
+          <div class="ps">
+            <div class="psl">نوع الخط</div>
+            <div class="cg" id="fc">
+              <div class="chip active" data-font="Amiri Quran">أميري قرآن</div>
+              <div class="chip" data-font="Scheherazade New">شهرزاد</div>
+              <div class="chip" data-font="Amiri">أميري كلاسيك</div>
+            </div>
+          </div>
+          
+          <div class="ps">
+            <div class="psl">حجم الترجمة</div>
+            <div class="sr">
+              <span class="sl">الحجم</span>
+              <input type="range" id="tssl" min="9" max="16" value="11">
+              <span class="sv" id="tsv">11px</span>
+            </div>
+          </div>
+          
+          <div class="ps">
+            <div class="psl">علامة مائية (اختياري)</div>
+            <div class="f">
+              <input type="text" id="iwm" placeholder="@اسمك | وجود ويب">
+            </div>
+          </div>
+          
+          <div class="ps">
+            <div class="psl">سطر دعاء / تعليق (اختياري)</div>
+            <div class="f">
+              <textarea id="icap" placeholder="مثال: اللهم اجعل القرآن ربيع قلوبنا" rows="2"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: تصدير -->
+        <div class="tpanel" id="p-export">
+          <div class="tip">💡 تُصدَّر الصورة بدقة <strong>3×</strong> عالية الجودة (1080×1920 لـ 9:16) جاهزة مباشرةً للنشر</div>
+          
+          <div class="stg" id="stg">
+            <div class="st"><div class="sv2" id="es1">—</div><div class="sl2">السورة</div></div>
+            <div class="st"><div class="sv2" id="es2">—</div><div class="sl2">الآية</div></div>
+            <div class="st"><div class="sv2" id="es3">—</div><div class="sl2">كلمة</div></div>
+            <div class="st"><div class="sv2" id="es4">—</div><div class="sl2">حرف</div></div>
+          </div>
+          
+          <button class="btn btn-g" id="dlb" disabled>⤓ تحميل PNG عالي الجودة</button>
+          <button class="btn btn-ghost" id="cpb" disabled>📋 نسخ نص الآية</button>
+          <button class="btn btn-ghost" id="shb" style="display:none">🔗 مشاركة</button>
+          
+          <div class="smsg" id="est"></div>
+          
+          <div class="tip guide-tip">
+            📱 <strong>إنستغرام ريل / تيك توك / يوتيوب شورت:</strong> 9:16<br>
+            📷 <strong>إنستغرام بوست / تويتر:</strong> 1:1 أو 4:5<br>
+            🟡 <strong>سناب شات:</strong> 9:16<br>
+            ✅ الملف جاهز للنشر مباشرةً دون تعديل
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Preview -->
+    <section class="pv">
+      <div class="rbar">
+        <button class="rbtn active" data-ratio="9/16"><span class="ri"></span>9:16</button>
+        <button class="rbtn" data-ratio="1/1"><span class="ri"></span>1:1</button>
+        <button class="rbtn" data-ratio="4/5"><span class="ri"></span>4:5</button>
+      </div>
+
+      <div id="reel" data-theme="gold">
+        <div class="rb" id="rb"></div>
+        <video id="rv" autoplay muted loop playsinline></video>
+        <div class="ro" id="ro"></div>
+        <div class="rg" id="rg"></div>
+        <div class="rpa" id="rpa"></div>
+        <div class="rvi" id="rvi"></div>
+        <div class="rgt"></div><div class="rgb2"></div>
+        <div class="rframe" id="rframe"></div>
+        <div class="rtop">
+          <div class="rbadge">☽ <span id="rrn">القارئ</span></div>
+          <div class="rbis" id="rbis"></div>
+        </div>
+        <div class="rdiv"></div>
+        <div class="rcontent">
+          <div id="rt" class="ph">﴿ أدخل رقم السورة والآية<br>ثم اضغط تحميل الآية ﴾</div>
+          <div id="rtr"></div>
+          <div id="rcap"></div>
+        </div>
+        <div class="rfooter">
+          <span class="rsn" id="rsn">سورة ...</span>
+          <span class="rar" id="rar">آية : —</span>
+          <span class="rwm" id="rwm"></span>
+        </div>
+      </div>
+
+      <div class="abar">
+        <button class="btn btn-g btn-sm" id="refresh-btn">↻ تحديث</button>
+        <button class="btn btn-ghost btn-sm" id="dlb2" disabled>⤓ PNG</button>
+        <button class="btn btn-ghost btn-sm" id="cpb2" disabled>📋 نسخ</button>
+        <button class="btn btn-ghost btn-sm" id="rand-btn2">🎲 عشوائي</button>
+      </div>
+
+      <div class="istrip" id="is">اضغط <strong>تحميل الآية</strong> للمعاينة</div>
+
+      <div class="kbh">
+        <div class="kh"><kbd>Enter</kbd>تحميل</div>
+        <div class="kh"><kbd>R</kbd>عشوائي</div>
+        <div class="kh"><kbd>D</kbd>تحميل PNG</div>
+        <div class="kh"><kbd>C</kbd>نسخ</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
