@@ -1,6 +1,3 @@
-# إعدادات Vercel
-# https://vercel.com/docs/projects/project-configuration
-
 {
   "version": 2,
   "name": "quran-reel-studio",
